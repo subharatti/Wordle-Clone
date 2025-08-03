@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wordle Clone</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>Java Wordle Clone</h1>
+        <div class="input-container">
+            <input type="text" id="guessInput" maxlength="5" placeholder="Enter 5-letter word">
+            <button onclick="submitGuess()">Submit</button>
+        </div>
+        <div id="resultGrid"></div>
+    </div>
+
+    <script>
+        const validWords = ["apple", "angle", "ample", "alien", "alley", "apply"]; 
+
+        function scoreGuess(guess, target) {
+            if (!validWords.includes(guess)) return null;
+            let evaluated = "";
+
+            for (let i = 0; i < guess.length; i++) {
+                if (target[i] === guess[i]) {
+                    evaluated += "*";
+                } else if (target.includes(guess[i])) {
+                    evaluated += "?";
+                } else {
+                    evaluated += "_";
+                }
+            }
+            return evaluated;
+        }
+
+        function submitGuess() {
+            const input = document.getElementById("guessInput");
+            const guess = input.value.toLowerCase();
+            input.value = "";
+
+            const result = scoreGuess(guess, target);
+            if (result === null) {
+                alert("Invalid word!");
+                return;
+            }
+
+            displayResult(guess, result);
+        }
+
+        function displayResult(guess, result) {
+            const grid = document.getElementById("resultGrid");
+            const row = document.createElement("div");
+            row.className = "result-row";
+
+            for (let i = 0; i < guess.length; i++) {
+                const box = document.createElement("div");
+                box.className = "letter-box";
+
+                if (result[i] === "*") {
+                    box.classList.add("correct");
+                } else if (result[i] === "?") {
+                    box.classList.add("present");
+                } else {
+                    box.classList.add("absent");
+                }
+
+                box.textContent = guess[i].toUpperCase();
+                row.appendChild(box);
+            }
+
+            grid.appendChild(row);
+        }
+    </script>
+</body>
+</html>
